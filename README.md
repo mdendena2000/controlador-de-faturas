@@ -26,13 +26,26 @@ npm run preview  # serve o build localmente
 
 ## Persistência e privacidade
 
-Os dados ficam **apenas no navegador do usuário**, em `localStorage` (chave `controlador-faturas:v1`). Nada é enviado a servidor. Limpar os dados do site no navegador apaga os lançamentos — use *Ajustes → Exportar CSV* como backup.
+Os dados ficam **apenas no navegador do usuário**, em `localStorage` (chave `controlador-faturas:v1`). Nada é enviado a servidor.
+
+Em **Ajustes → Backup e restauração** é possível baixar um backup completo em `.json` (preserva IDs, parcelas, grupos e tipos) e restaurá-lo depois, mesclando com os dados atuais ou substituindo tudo. Recomendado antes de limpar dados de navegação, trocar de navegador ou de máquina — limpar os dados do site apaga os lançamentos. O CSV é voltado a planilhas e não serve para restauração.
 
 ## Deploy
 
-Qualquer hospedagem estática serve (Vercel, Netlify, Cloudflare Pages). Para **GitHub Pages**, ajuste o `base` no `vite.config.js` para `"/NOME_DO_REPO/"` antes do build.
+### GitHub Pages (automático)
+
+O repositório inclui o workflow `.github/workflows/deploy.yml`, que builda com Vite e publica a pasta `dist/` a cada push na `main`, ajustando o `base` automaticamente (repositório de projeto → `/nome-do-repo/`; repositório `usuario.github.io` → `/`).
+
+1. No GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Faça push na `main` (ou rode manualmente em *Actions → Deploy no GitHub Pages → Run workflow*).
+3. A URL final aparece no resumo do workflow.
+
+Importante: o Pages serve **arquivos estáticos** — publicar o código-fonte não funciona (o navegador não executa `.jsx`, e o `index.html` de desenvolvimento aponta para `/src/main.jsx`; o resultado é o erro de MIME `text/html`). Sempre publique o build.
+
+### Vercel / Netlify / Cloudflare Pages
+
+Basta importar o repositório — detectam Vite automaticamente (build `npm run build`, saída `dist/`).
 
 ## Stack
 
 React 18 + Vite + Recharts. Estilos inline (sem Tailwind/CSS externo). Fontes: Instrument Sans e IBM Plex Mono (Google Fonts).
-# controlador-de-faturas
